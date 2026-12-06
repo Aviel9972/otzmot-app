@@ -345,6 +345,14 @@ transition:background .15s,opacity .15s}
 #authGate .authSubmit:hover{background:var(--petrol-d)}
 #authGate .authSubmit:disabled{opacity:.65;cursor:wait}
 #authGate .authHint{margin-top:14px;font-size:13px;color:var(--muted);text-align:center;line-height:1.45}
+.pwaBar{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:var(--petrol-s);border:1.5px solid var(--teal);
+display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pwaBar b{font-size:14.5px;color:var(--ink);display:block}
+.pwaBar small{font-size:12.5px;color:var(--ink2);display:block}
+.pwaBtn{min-height:44px;padding:8px 14px;border-radius:11px;background:var(--petrol);color:#fff;font-weight:700;font-size:14px;white-space:nowrap;flex-shrink:0}
+.pwaBtn:hover{background:var(--petrol-d)}
+.pwaGateBtn{margin-top:14px;width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--teal);background:var(--teal-s);
+color:#11534A;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
 .logoutRow{margin-top:12px;padding-top:12px;border-top:1px solid var(--line2)}
 .logoutBtn{width:100%;min-height:48px;border-radius:12px;background:var(--coral-s);color:#8E291C;
 font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px}
@@ -358,6 +366,7 @@ font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:c
   #authGate .pwdToggle:hover{background:rgba(255,255,255,.08)}
   #authGate .authErr{background:#451A1A;color:#FECACA}
   #authGate .authHint{color:#94A3B8}
+  .pwaGateBtn{background:#123836;border-color:#37B0A1;color:#A7F3D0}
 }
 
 </style>
@@ -382,6 +391,7 @@ font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:c
         </div>
         <div id="authErr" class="authErr" role="alert" aria-live="polite"></div>
         <button id="authSubmit" class="authSubmit" type="submit">כניסה למערכת</button>
+        <button id="pwaGateInstall" class="pwaGateBtn hidden" type="button">📲 התקנת עוצמות כאפליקציה במסך הבית</button>
         <div class="authHint">המכשיר יזכור את הכניסה אוטומטית כדי שלא יהיה צורך להקליד בכל פעם.</div>
       </form>
     </div>
@@ -1284,6 +1294,7 @@ if (!S.st) { main.appendChild(el('div', { cls: 'boot' }, el('div', {}, el('span'
 var scr = S.tab === 'cal' ? calScreen() : S.tab === 'clients' ? (S.clientId && C_(S.clientId) ? clientCard(C_(S.clientId)) : clientsScreen()) :
 S.tab === 'fin' ? financeScreen() : dataScreen();
 main.appendChild(scr);
+updateInstallUI_();
 }
 function helloCard() {
 var g = greet(who()), t = M.todayISO();
@@ -2563,6 +2574,59 @@ if (manual) toast('עודכן ✓');
 }).catch(function (e) { if (b) b.classList.remove('spin'); if (manual) toast(e.message, null, true); });
 }
 var _intervalsReady = false;
+var _deferredInstallPrompt = null;
+function isStandaloneApp_() {
+  return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || !!window.navigator.standalone;
+}
+function triggerInstallApp_() {
+  if (!_deferredInstallPrompt) return;
+  var p = _deferredInstallPrompt;
+  _deferredInstallPrompt = null;
+  updateInstallUI_();
+  p.prompt().then(function () { return p.userChoice; }).then(function (ch) {
+    if (ch && ch.outcome === 'accepted') {
+      try { toast('עוצמות הותקנה במסך הבית ✓'); } catch (e) {}
+    }
+  }).catch(function () {});
+}
+function updateInstallUI_() {
+  var canShow = !!(_deferredInstallPrompt && API_URL && !isStandaloneApp_());
+  var gBtn = $('#pwaGateInstall');
+  if (gBtn) gBtn.classList.toggle('hidden', !canShow);
+  var mainEl = $('#main');
+  if (mainEl) {
+    var oldBar = $('#pwaMainBar');
+    if (oldBar) oldBar.remove();
+    if (canShow && S.st) {
+      var bar = el('div', { id: 'pwaMainBar', cls: 'pwaBar' },
+        el('div', {}, el('b', { text: 'התקינו את עוצמות כאפליקציה בטאבלט' }), el('small', { text: 'לחיצה אחת ומופיע סמל קבוע במסך הבית' })),
+        el('button', { cls: 'pwaBtn', type: 'button', text: '📲 התקנה', onclick: triggerInstallApp_ })
+      );
+      mainEl.insertBefore(bar, mainEl.firstChild);
+    }
+  }
+}
+function initPwaInstall_() {
+  if (!API_URL) return;
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+  var gBtn = $('#pwaGateInstall');
+  if (gBtn && !gBtn._bound) {
+    gBtn._bound = true;
+    gBtn.addEventListener('click', triggerInstallApp_);
+  }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    _deferredInstallPrompt = e;
+    updateInstallUI_();
+  });
+  window.addEventListener('appinstalled', function () {
+    _deferredInstallPrompt = null;
+    updateInstallUI_();
+    try { toast('עוצמות הותקנה במסך הבית ✓'); } catch (e) {}
+  });
+}
 function initAuthForm_() {
   var form = $('#authForm'), inp = $('#otz-pass'), tog = $('#otz-toggle-pwd'), btn = $('#authSubmit'), errEl = $('#authErr');
   if (!form || form._bound) return;
@@ -2608,6 +2672,7 @@ function startApp_() {
   renderApp();
   D.load().then(function () {
     renderApp();
+    updateInstallUI_();
     if (!who()) pickUser(true);
   }).catch(function (e) {
     if (e && e.authRequired) return;
@@ -2619,6 +2684,7 @@ function startApp_() {
 }
 function boot() {
   initAuthForm_();
+  initPwaInstall_();
   if (!_intervalsReady) {
     _intervalsReady = true;
     setInterval(function () {
