@@ -352,7 +352,11 @@ display:flex;align-items:center;justify-content:space-between;gap:10px}
 .pwaBtn{min-height:44px;padding:8px 14px;border-radius:11px;background:var(--petrol);color:#fff;font-weight:700;font-size:14px;white-space:nowrap;flex-shrink:0}
 .pwaBtn:hover{background:var(--petrol-d)}
 .pwaGateBtn{margin-top:14px;width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--teal);background:var(--teal-s);
-color:#11534A;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+color:#11534A;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s}
+.pwaGateBtn:hover{background:#D2EFEA}
+.pwaGateHelp{margin-top:10px;padding:12px 14px;border-radius:12px;background:#F4F8FA;border:1.5px solid #CBE0E5;
+color:#1B2944;font-size:13.5px;line-height:1.55;text-align:start}
+.pwaGateHelp b{display:block;margin-bottom:4px;color:#126257}
 .logoutRow{margin-top:12px;padding-top:12px;border-top:1px solid var(--line2)}
 .logoutBtn{width:100%;min-height:48px;border-radius:12px;background:var(--coral-s);color:#8E291C;
 font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px}
@@ -367,6 +371,9 @@ font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:c
   #authGate .authErr{background:#451A1A;color:#FECACA}
   #authGate .authHint{color:#94A3B8}
   .pwaGateBtn{background:#123836;border-color:#37B0A1;color:#A7F3D0}
+  .pwaGateBtn:hover{background:#164643}
+  .pwaGateHelp{background:#0F172A;border-color:#334155;color:#E2E8F0}
+  .pwaGateHelp b{color:#5EEAD4}
 }
 
 </style>
@@ -391,7 +398,8 @@ font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:c
         </div>
         <div id="authErr" class="authErr" role="alert" aria-live="polite"></div>
         <button id="authSubmit" class="authSubmit" type="submit">כניסה למערכת</button>
-        <button id="pwaGateInstall" class="pwaGateBtn hidden" type="button">📲 התקנת עוצמות כאפליקציה במסך הבית</button>
+        <button id="pwaGateInstall" class="pwaGateBtn hidden" type="button" aria-expanded="false" aria-controls="pwaGateHelp">הורדה כאפליקציה למסך הבית</button>
+        <div id="pwaGateHelp" class="pwaGateHelp hidden" role="status" aria-live="polite"></div>
         <div class="authHint">המכשיר יזכור את הכניסה אוטומטית כדי שלא יהיה צורך להקליד בכל פעם.</div>
       </form>
     </div>
@@ -846,6 +854,7 @@ function showAuthGate(errMsg) {
   var errEl = $('#authErr'), inp = $('#otz-pass');
   if (errEl) { errEl.textContent = errMsg || ''; errEl.classList.toggle('on', !!errMsg); }
   if (inp) { inp.setAttribute('aria-invalid', errMsg ? 'true' : 'false'); }
+  try { updateInstallUI_(); toggleGateHelp_(false); } catch (e) {}
   g.classList.remove('hidden');
   setTimeout(function () { if (inp) try { inp.focus(); } catch (e) {} }, 60);
 }
@@ -2578,29 +2587,62 @@ var _deferredInstallPrompt = null;
 function isStandaloneApp_() {
   return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || !!window.navigator.standalone;
 }
-function triggerInstallApp_() {
-  if (!_deferredInstallPrompt) return;
-  var p = _deferredInstallPrompt;
-  _deferredInstallPrompt = null;
-  updateInstallUI_();
-  p.prompt().then(function () { return p.userChoice; }).then(function (ch) {
-    if (ch && ch.outcome === 'accepted') {
-      try { toast('עוצמות הותקנה במסך הבית ✓'); } catch (e) {}
-    }
-  }).catch(function () {});
+function pwaHelpMessage_() {
+  var ua = navigator.userAgent || '';
+  if (isStandaloneApp_()) {
+    return ['האפליקציה כבר מותקנת ופעילה ✓', 'אתם כבר נמצאים בתוך אפליקציית עוצמות ממסך הבית.'];
+  }
+  if (/iPhone|iPad|iPod/i.test(ua)) {
+    return ['הוספה למסך הבית באייפון / אייפד:', 'לחצו על כפתור השיתוף (ריבוע עם חץ למעלה) -> בחרו "הוספה למסך הבית" -> "הוסף".'];
+  }
+  if (/SamsungBrowser/i.test(ua)) {
+    return ['הוספה למסך הבית בדפדפן סמסונג:', 'לחצו על 3 הקווים (☰) -> "הוסף דף אל" -> "מסך הבית" -> "הוסף".'];
+  }
+  if (/Android/i.test(ua)) {
+    return ['התקנה בטאבלט / אנדרואיד:', 'אם האפליקציה כבר הותקנה - חפשו את הסמל של עוצמות במסך הבית או במגירת האפליקציות. להוספה מחדש: 3 נקודות למעלה -> "התקנת אפליקציה" / "הוספה למסך הבית", או דרך הדפדפן הסגול של סמסונג (☰ -> הוסף דף אל -> מסך הבית).'];
+  }
+  return ['התקנה במחשב:', 'אם האפליקציה כבר מותקנת - פתחו אותה מרשימת האפליקציות או משולחן העבודה. להתקנה ידנית: לחצו על סמל ההתקנה בשורת הכתובת או בתפריט 3 הנקודות -> "התקנת עוצמות".'];
+}
+function toggleGateHelp_(forceShow) {
+  var box = $('#pwaGateHelp'), btn = $('#pwaGateInstall');
+  if (!box) return;
+  var willShow = forceShow !== undefined ? !!forceShow : box.classList.contains('hidden');
+  if (willShow) {
+    var msg = pwaHelpMessage_();
+    clear(box);
+    box.appendChild(el('b', { text: msg[0] }));
+    box.appendChild(document.createTextNode(msg[1]));
+  }
+  box.classList.toggle('hidden', !willShow);
+  if (btn) btn.setAttribute('aria-expanded', willShow ? 'true' : 'false');
+}
+function triggerInstallApp_(fromGate) {
+  if (_deferredInstallPrompt) {
+    var p = _deferredInstallPrompt;
+    _deferredInstallPrompt = null;
+    updateInstallUI_();
+    p.prompt().then(function () { return p.userChoice; }).then(function (ch) {
+      if (ch && ch.outcome === 'accepted') {
+        try { toast('עוצמות הותקנה במסך הבית ✓'); } catch (e) {}
+        if (fromGate) toggleGateHelp_(false);
+      }
+    }).catch(function () {});
+    return;
+  }
+  if (fromGate) toggleGateHelp_();
 }
 function updateInstallUI_() {
-  var canShow = !!(_deferredInstallPrompt && API_URL && !isStandaloneApp_());
   var gBtn = $('#pwaGateInstall');
-  if (gBtn) gBtn.classList.toggle('hidden', !canShow);
+  if (gBtn) gBtn.classList.toggle('hidden', !API_URL);
+  var canShowMainBar = !!(_deferredInstallPrompt && API_URL && !isStandaloneApp_());
   var mainEl = $('#main');
   if (mainEl) {
     var oldBar = $('#pwaMainBar');
     if (oldBar) oldBar.remove();
-    if (canShow && S.st) {
+    if (canShowMainBar && S.st) {
       var bar = el('div', { id: 'pwaMainBar', cls: 'pwaBar' },
         el('div', {}, el('b', { text: 'התקינו את עוצמות כאפליקציה בטאבלט' }), el('small', { text: 'לחיצה אחת ומופיע סמל קבוע במסך הבית' })),
-        el('button', { cls: 'pwaBtn', type: 'button', text: '📲 התקנה', onclick: triggerInstallApp_ })
+        el('button', { cls: 'pwaBtn', type: 'button', text: 'התקנה', onclick: function () { triggerInstallApp_(false); } })
       );
       mainEl.insertBefore(bar, mainEl.firstChild);
     }
@@ -2614,8 +2656,9 @@ function initPwaInstall_() {
   var gBtn = $('#pwaGateInstall');
   if (gBtn && !gBtn._bound) {
     gBtn._bound = true;
-    gBtn.addEventListener('click', triggerInstallApp_);
+    gBtn.addEventListener('click', function () { triggerInstallApp_(true); });
   }
+  updateInstallUI_();
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     _deferredInstallPrompt = e;
