@@ -93,10 +93,10 @@ border-radius:12px;font-weight:600;font-size:15.5px;background:var(--petrol-s);c
 .actGrid .btn{min-height:54px;justify-content:flex-start;padding:0 14px}
 .chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;
 background:var(--line2);color:var(--ink2);white-space:nowrap;line-height:1.6}
-.chip.green{background:var(--leaf-s);color:var(--leaf)}
-.chip.amber{background:var(--saffron-s);color:var(--saffron-d)}
-.chip.red{background:var(--coral-s);color:var(--coral)}
-.chip.teal{background:var(--petrol-s);color:var(--petrol-d)}
+.chip.green{background-color:var(--leaf-s);color:#1B5E3A}
+.chip.amber{background-color:var(--saffron-s);color:#7C4D0C}
+.chip.red{background-color:var(--coral-s);color:#992C1E}
+.chip.teal{background-color:var(--petrol-s);color:var(--petrol-d)}
 .chip.line{background:transparent;border:1px solid var(--line)}
 .chip.half{background-color:#EEF2F7;color:#1B2944;border:1px solid #B8C4D6}
 .chip.split{background-color:#FFF4E0;color:#7A4800;border:1px solid #DFB56B}
@@ -131,10 +131,10 @@ display:flex;align-items:center;gap:14px;min-height:72px}
 .holiday{display:inline-block;background:var(--saffron-s);color:var(--saffron-d);border-radius:8px;padding:0 8px;font-size:13px;font-weight:600;margin-inline-start:6px}
 .todayBtn{border-radius:14px;background:var(--saffron-s);color:var(--saffron-d);font-weight:700;padding:0 14px;border:1px solid #F1DDB5}
 .banner{display:flex;align-items:center;gap:10px;border-radius:var(--r-card);padding:12px 14px;margin-top:10px;font-weight:600}
-.banner.red{background:var(--coral-s);color:var(--coral)}
-.banner.amber{background:var(--saffron-s);color:var(--saffron-d)}
-.banner.green{background:var(--leaf-s);color:var(--leaf)}
-.banner.teal{background:var(--petrol-s);color:var(--petrol-d)}
+.banner.red{background-color:var(--coral-s);color:#992C1E}
+.banner.amber{background-color:var(--saffron-s);color:#7C4D0C}
+.banner.green{background-color:var(--leaf-s);color:#1B5E3A}
+.banner.teal{background-color:var(--petrol-s);color:var(--petrol-d)}
 .banner .grow{font-weight:600}
 .daysum{display:flex;gap:6px;flex-wrap:wrap;margin:10px 2px 4px}
 .item{display:flex;align-items:stretch;background:#fff;border-radius:var(--r-card);border:1px solid var(--line2);
@@ -356,6 +356,9 @@ transition:background .15s,opacity .15s}
 #authGate .authSubmit:hover{background:var(--petrol-d)}
 #authGate .authSubmit:disabled{opacity:.65;cursor:wait}
 #authGate .authHint{margin-top:14px;font-size:13px;color:var(--muted);text-align:center;line-height:1.45}
+.logoutRow{margin-top:12px;padding-top:12px;border-top:1px solid var(--line2)}
+.logoutBtn{width:100%;min-height:48px;border-radius:12px;background:var(--coral-s);color:#8E291C;
+font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px}
 .pwaBar{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:var(--petrol-s);border:1.5px solid var(--teal);
 display:flex;align-items:center;justify-content:space-between;gap:10px}
 .pwaBar b{font-size:14.5px;color:var(--ink);display:block}
@@ -368,9 +371,6 @@ color:#11534A;font-size:15px;font-weight:700;display:flex;align-items:center;jus
 .pwaGateHelp{margin-top:10px;padding:12px 14px;border-radius:12px;background:#F4F8FA;border:1.5px solid #CBE0E5;
 color:#1B2944;font-size:13.5px;line-height:1.55;text-align:start}
 .pwaGateHelp b{display:block;margin-bottom:4px;color:#126257}
-.logoutRow{margin-top:12px;padding-top:12px;border-top:1px solid var(--line2)}
-.logoutBtn{width:100%;min-height:48px;border-radius:12px;background:var(--coral-s);color:#8E291C;
-font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px}
 @media (prefers-color-scheme: dark){
   #authGate{background:#0F172A;color:#F1F5F9}
   #authGate .authCard{background:#1E293B;border-color:#334155;box-shadow:0 16px 40px rgba(0,0,0,.45)}
@@ -386,6 +386,49 @@ font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:c
   .pwaGateHelp{background:#0F172A;border-color:#334155;color:#E2E8F0}
   .pwaGateHelp b{color:#5EEAD4}
 }
+
+/* === Leads (v7.3) === */
+.nav button{position:relative}
+.navBadge{position:absolute;top:5px;inset-inline-start:calc(50% - 22px);min-width:19px;height:19px;padding:0 5px;
+border-radius:999px;background-color:#B93829;color:#FFFFFF;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+@media (max-width:440px){.nav button{font-size:11.5px;padding:8px 2px}.nav button .ni{font-size:19px}}
+.chip.purple{background-color:#F3EBFA;color:#562B8C}
+.leadFilters{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.leadFilters button{min-height:40px;padding:0 13px;border-radius:999px;background-color:#FFFFFF;color:var(--ink2);
+border:1.5px solid var(--line);font-size:14px;font-weight:600}
+.leadFilters button.on{background-color:var(--ink);color:#FFFFFF;border-color:var(--ink)}
+.lcard{display:flex;align-items:stretch;background-color:#FFFFFF;border:1px solid var(--line2);border-radius:var(--r-card);
+overflow:hidden;width:100%;text-align:start;min-height:74px}
+.lcard+.lcard{margin-top:8px}
+.lcard .lbar{width:6px;flex:none;background-color:var(--lc,var(--petrol))}
+.lcard .lbd{flex:1;min-width:0;padding:11px 13px;display:flex;flex-direction:column;gap:4px}
+.lcard .lnm{font-weight:700;font-size:16.5px;color:var(--ink)}
+.lcard .lsub{font-size:14px;color:var(--ink2)}
+.lcard .lmeta{font-size:13px;color:var(--muted)}
+.lcard .lside{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:5px;padding:10px 12px 10px 4px;flex:none;max-width:44%}
+@media (max-width:520px){.lcard{flex-direction:column}.lcard .lbar{width:100%;height:5px}.lcard .lside{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;max-width:none;padding:0 13px 11px}}
+.heroPills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.heroPill{display:inline-flex;align-items:center;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600;background-color:rgba(255,255,255,.15);color:#FFFFFF}
+.heroPill.accent{background-color:#FDE68A;color:#1B2944}
+.storyGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+@media (max-width:680px){.storyGrid{grid-template-columns:1fr}}
+.storyBox{background-color:#FFFFFF;border:1px solid var(--line2);border-radius:var(--r-card);padding:12px}
+.storyBox h3{margin:0 0 6px;font-size:14.5px;color:var(--petrol-d);font-weight:700}
+.storyBox p{margin:0;font-size:14.5px;color:var(--ink);white-space:pre-line;line-height:1.5}
+.storyBox .muted{color:var(--muted)}
+.tlItem{border-inline-start:3px solid var(--petrol);padding-inline-start:12px;padding-block:8px;margin-bottom:10px}
+.tlItem.missed{border-inline-start-color:#94A3B8}
+.tlHead{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:5px}
+.tlGap{display:inline-flex;align-items:center;gap:4px;margin:2px 0 6px;padding:2px 10px;border-radius:999px;background-color:var(--saffron-s);color:var(--saffron-d);font-size:13px;font-weight:700}
+.tlSum{margin:0 0 6px;font-size:14.5px;color:var(--ink);white-space:pre-line;line-height:1.5}
+.tlTrans{background-color:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:8px 11px;margin-top:6px}
+.tlTrans summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--petrol-d);min-height:36px;display:flex;align-items:center;list-style:none}
+.tlTrans summary::-webkit-details-marker{display:none}
+.tlTransBody{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:14px;color:var(--ink);white-space:pre-wrap;line-height:1.55;max-height:320px;overflow-y:auto}
+.leadFold{background-color:#FFFFFF;border:1.5px dashed var(--line);border-radius:12px;padding:10px 12px;margin:10px 0 14px}
+.leadFold summary{cursor:pointer;font-weight:700;color:var(--petrol-d);min-height:40px;display:flex;align-items:center;list-style:none}
+.leadFold summary::-webkit-details-marker{display:none}
+.leadFoldBody{margin-top:10px}
 
 </style>
 </head>
@@ -409,9 +452,9 @@ font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:c
         </div>
         <div id="authErr" class="authErr" role="alert" aria-live="polite"></div>
         <button id="authSubmit" class="authSubmit" type="submit">כניסה למערכת</button>
+        <div class="authHint">המכשיר יזכור את הכניסה אוטומטית כדי שלא יהיה צורך להקליד בכל פעם.</div>
         <button id="pwaGateInstall" class="pwaGateBtn hidden" type="button" aria-expanded="false" aria-controls="pwaGateHelp">הורדה כאפליקציה למסך הבית</button>
         <div id="pwaGateHelp" class="pwaGateHelp hidden" role="status" aria-live="polite"></div>
-        <div class="authHint">המכשיר יזכור את הכניסה אוטומטית כדי שלא יהיה צורך להקליד בכל פעם.</div>
       </form>
     </div>
   </div>
@@ -566,6 +609,12 @@ function todayISO() { var d = new Date(); return d.getFullYear() + '-' + pad(d.g
 function fromISO(iso) { var p = String(iso).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
 function toISO(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
 function addDays(iso, n) { var d = fromISO(iso); d.setDate(d.getDate() + n); return toISO(d); }
+function daysBetween(a, b) {
+if (!a || !b) return 0;
+var pa = String(a).split('-'), pb = String(b).split('-');
+var da = Date.UTC(+pa[0], +pa[1] - 1, +pa[2]), db = Date.UTC(+pb[0], +pb[1] - 1, +pb[2]);
+return Math.round((db - da) / 86400000);
+}
 function dow(iso) { return fromISO(iso).getDay(); }
 function weekStart(iso) { return addDays(iso, -dow(iso)); }
 function monthKey(iso) { return String(iso || '').slice(0, 7); }
@@ -755,7 +804,64 @@ items.sort(function (a, b) { return (a.date + (a.time || '99:99')).localeCompare
 var byDate = {};
 items.forEach(function (it) { (byDate[it.date] = byDate[it.date] || []).push(it); });
 global.collect.sort(function (a, b) { return b.collectAmount - a.collectAmount || a.c.name.localeCompare(b.c.name); });
-return { clients: byId, meetings: meetById, items: items, byDate: byDate, g: global, std: std, today: today };
+var leadsById = {}, leadsList = [], leadByClientId = {};
+(T.leads || []).forEach(function (l) {
+var L = {
+l: l, logs: [], callCount: 0, lastCall: null, lastLog: null, lastTouchDate: '',
+daysSinceLast: 0, daysSinceInquiry: 0, hasTranscript: false, closed: false,
+dueToday: false, overdueFollowup: false, stale: false
+};
+leadsById[l.id] = L;
+leadsList.push(L);
+if (l.clientId && byId[l.clientId]) leadByClientId[l.clientId] = L;
+});
+(T.leadLogs || []).forEach(function (lg) {
+var L = leadsById[lg.leadId];
+if (L) L.logs.push(lg);
+});
+var leadGlobal = { dueToday: [], activeCount: 0, newCount: 0, groupCount: 0, convertedCount: 0 };
+leadsList.forEach(function (L) {
+var l = L.l;
+L.logs.sort(function (a, b) {
+return (String(a.date || '') + (a.time || '00:00')).localeCompare(String(b.date || '') + (b.time || '00:00')) ||
+String(a.created || '').localeCompare(String(b.created || ''));
+});
+var cNum = 0, prevCallDate = '';
+L.logs.forEach(function (lg) {
+if (lg.kind === 'שיחה') {
+cNum++;
+lg._callNum = cNum;
+lg._gapDays = prevCallDate ? Math.max(0, daysBetween(prevCallDate, lg.date)) : null;
+prevCallDate = lg.date;
+L.lastCall = lg;
+} else {
+lg._callNum = 0;
+lg._gapDays = null;
+}
+if (String(lg.transcript || '').trim()) L.hasTranscript = true;
+});
+L.callCount = cNum;
+L.lastLog = L.logs.length ? L.logs[L.logs.length - 1] : null;
+var createdDate = String(l.created || '').slice(0, 10);
+var startDate = l.inquiryDate || (L.logs.length ? L.logs[0].date : createdDate) || today;
+L.lastTouchDate = (L.lastLog && L.lastLog.date) || l.inquiryDate || createdDate || today;
+L.daysSinceLast = Math.max(0, daysBetween(L.lastTouchDate, today));
+L.daysSinceInquiry = Math.max(0, daysBetween(startDate, today));
+L.closed = l.status === 'הפך למטופל/ת' || l.status === 'לא רלוונטי';
+L.dueToday = !L.closed && !!l.nextDate && l.nextDate <= today;
+L.overdueFollowup = !L.closed && !!l.nextDate && l.nextDate < today;
+L.stale = !L.closed && !L.dueToday && L.daysSinceLast >= 7 && l.status !== 'יקר - חלופה / קבוצה';
+if (!L.closed) leadGlobal.activeCount++;
+if (L.dueToday) leadGlobal.dueToday.push(L);
+if (l.status === 'טרם דיברנו') leadGlobal.newCount++;
+if (l.status === 'יקר - חלופה / קבוצה') leadGlobal.groupCount++;
+if (l.status === 'הפך למטופל/ת') leadGlobal.convertedCount++;
+});
+leadGlobal.dueToday.sort(function (a, b) {
+return String(a.l.nextDate || '').localeCompare(String(b.l.nextDate || '')) || a.l.name.localeCompare(b.l.name, 'he');
+});
+global.leads = leadGlobal;
+return { clients: byId, meetings: meetById, items: items, byDate: byDate, leads: leadsById, leadsList: leadsList, leadByClientId: leadByClientId, g: global, std: std, today: today };
 }
 function phaseLabel(x) {
 if (x.phase === 'cancelled') return 'בוטלה';
@@ -785,17 +891,18 @@ return d;
 }
 return {
 build: build, phaseLabel: phaseLabel, splitMinutes: splitMinutes, fillTemplate: fillTemplate,
-todayISO: todayISO, fromISO: fromISO, toISO: toISO, addDays: addDays, dow: dow, weekStart: weekStart,
+todayISO: todayISO, fromISO: fromISO, toISO: toISO, addDays: addDays, daysBetween: daysBetween, dow: dow, weekStart: weekStart,
 monthKey: monthKey, shekel: shekel, fmtU: fmtU, ageOf: ageOf, minutesText: minutesText,
 waDigits: waDigits, round2: round2, COLORS: COLORS
 };
 })();
 if (typeof module !== 'undefined') module.exports = M;
 'use strict';
-var UI_VERSION = '7.2.1';
+var UI_VERSION = '7.3';
 var S = {
-data: null, st: null, tab: 'cal', view: 'day', date: M.todayISO(), clientId: null,
-filterClient: '', search: '', cFilter: 'פעיל', busy: false, lastSync: 0, scroll: {}
+data: null, st: null, tab: 'cal', view: 'day', date: M.todayISO(), clientId: null, leadId: null,
+filterClient: '', search: '', cFilter: 'פעיל', leadFilter: 'פעילים', leadOwner: '', leadSearch: '',
+busy: false, lastSync: 0, scroll: {}
 };
 var DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
 var DAYS1 = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
@@ -867,8 +974,8 @@ function showAuthGate(errMsg) {
   var errEl = $('#authErr'), inp = $('#otz-pass');
   if (errEl) { errEl.textContent = errMsg || ''; errEl.classList.toggle('on', !!errMsg); }
   if (inp) { inp.setAttribute('aria-invalid', errMsg ? 'true' : 'false'); }
-  try { updateInstallUI_(); toggleGateHelp_(false); } catch (e) {}
   g.classList.remove('hidden');
+  try { updateInstallUI_(); toggleGateHelp_(false); } catch (e) {}
   setTimeout(function () { if (inp) try { inp.focus(); } catch (e) {} }, 60);
 }
 function callTransport_(action, args, extra) {
@@ -1347,13 +1454,18 @@ el('button', { cls: 'whoBtn', onclick: function () { pickUser(false); } }, '👤
 sync));
 app.appendChild(el('main', { id: 'main' }));
 var nav = el('div', { cls: 'navIn' });
-[['cal', '🗓️', 'יומן'], ['clients', '👥', 'מטופלים'], ['fin', '💰', 'כספים'], ['data', '📊', 'נתונים']].forEach(function (t) {
+var dueCnt = S.st && S.st.g.leads ? S.st.g.leads.dueToday.length : 0;
+[['cal', '🗓️', 'יומן'], ['leads', '📋', 'מתעניינים'], ['clients', '👥', 'מטופלים'], ['fin', '💰', 'כספים'], ['data', '📊', 'נתונים']].forEach(function (t) {
 nav.appendChild(el('button', { cls: S.tab === t[0] ? 'on' : '', 'data-tab': t[0], onclick: function () {
-S.scroll[S.tab + (S.clientId || '')] = window.scrollY;
+S.scroll[S.tab + (S.clientId || S.leadId || '')] = window.scrollY;
 if (S.tab === t[0] && t[0] === 'clients') S.clientId = null;
-S.tab = t[0]; if (t[0] !== 'clients') S.clientId = null;
+if (S.tab === t[0] && t[0] === 'leads') S.leadId = null;
+S.tab = t[0];
+if (t[0] !== 'clients') S.clientId = null;
+if (t[0] !== 'leads') S.leadId = null;
 renderApp(); window.scrollTo(0, 0);
-} }, el('span', { cls: 'ni', text: t[1] }), t[2]));
+} }, el('span', { cls: 'ni', text: t[1] }), t[2],
+t[0] === 'leads' && dueCnt ? el('span', { cls: 'navBadge', text: String(dueCnt) }) : null));
 });
 app.appendChild(el('nav', { cls: 'nav' }, nav));
 app.appendChild(el('button', { cls: 'fab', id: 'fab', 'aria-label': 'הוספה', text: '＋', onclick: openAddMenu }));
@@ -1363,7 +1475,9 @@ function renderMain() {
 var main = $('#main'); if (!main) return;
 clear(main);
 if (!S.st) { main.appendChild(el('div', { cls: 'boot' }, el('div', {}, el('span', { cls: 'badge' }, el('img', { src: LOGO.top, alt: 'עוצמות' })), el('b', { text: 'טוען את היומן…' })))); return; }
-var scr = S.tab === 'cal' ? calScreen() : S.tab === 'clients' ? (S.clientId && C_(S.clientId) ? clientCard(C_(S.clientId)) : clientsScreen()) :
+var scr = S.tab === 'cal' ? calScreen() :
+S.tab === 'leads' ? (S.leadId && L_(S.leadId) ? leadCard(L_(S.leadId)) : leadsScreen()) :
+S.tab === 'clients' ? (S.clientId && C_(S.clientId) ? clientCard(C_(S.clientId)) : clientsScreen()) :
 S.tab === 'fin' ? financeScreen() : dataScreen();
 main.appendChild(scr);
 updateInstallUI_();
@@ -1401,6 +1515,9 @@ w.appendChild(dateHead());
 var od = S.st.g.overdue.filter(function (o) { return !S.filterClient || o.C.c.id === S.filterClient; });
 if (od.length) w.appendChild(el('button', { cls: 'banner red', style: 'width:100%;text-align:start', onclick: openOverdue },
 el('span', { text: '⚠️' }), el('span', { cls: 'grow', text: od.length === 1 ? 'פגישת עבר אחת ממתינה לסימון' : od.length + ' פגישות עבר ממתינות לסימון' }), el('span', { text: 'לסימון' })));
+var lDue = !S.filterClient && S.st.g.leads ? S.st.g.leads.dueToday : [];
+if (lDue.length) w.appendChild(el('button', { cls: 'banner amber', style: 'width:100%;text-align:start', onclick: function () { S.tab = 'leads'; S.leadId = null; S.leadFilter = 'להיום'; renderApp(); window.scrollTo(0, 0); } },
+el('span', { text: '📋' }), el('span', { cls: 'grow', text: lDue.length === 1 ? 'פניית מתעניינ/ת אחת ממתינה לטיפול היום' : lDue.length + ' פניות מתעניינים ממתינות לטיפול היום' }), el('span', { text: 'למתעניינים' })));
 if (S.view === 'day') w.appendChild(dayView(S.date));
 else if (S.view === 'week') w.appendChild(weekView(S.date));
 else if (S.view === 'month') w.appendChild(monthView(S.date));
@@ -1672,6 +1789,14 @@ kv.appendChild(el('dt', { text: r[0] })); kv.appendChild(el('dd', { style: 'whit
 });
 w.appendChild(el('div', { cls: 'sec' }, el('h2', { text: 'פרטים' })));
 w.appendChild(el('div', { cls: 'card' }, kv.children.length ? kv : el('div', { cls: 'muted', text: 'אין פרטים נוספים' })));
+var srcLead = S.st.leadByClientId && S.st.leadByClientId[c.id];
+if (srcLead) {
+w.appendChild(el('div', { cls: 'card', style: 'margin-top:10px' },
+el('div', { cls: 'row' },
+el('span', { cls: 'grow' }, el('b', { text: 'היסטוריית הפנייה המקורית' }),
+el('div', { cls: 'small muted', text: (srcLead.callCount ? srcLead.callCount + ' שיחות · ' : '') + (srcLead.hasTranscript ? 'כולל תמלולים שמורים' : 'צפייה בפרטי הפנייה והמעקבים') })),
+el('button', { cls: 'btn sm', text: '📋 צפייה', onclick: function () { S.tab = 'leads'; S.leadId = srcLead.l.id; renderApp(); window.scrollTo(0, 0); } }))));
+}
 return w;
 }
 function openAccumCard(C, x) {
@@ -1812,6 +1937,15 @@ el('div', { cls: 'kpi' }, el('b', { text: String(active) }), el('span', { text: 
 el('div', { cls: 'kpi green' }, el('b', { text: M.fmtU(g.held[now] || 0) }), el('span', { text: 'פגישות שהתקיימו החודש' })),
 el('div', { cls: 'kpi' }, el('b', { text: String(g.openAccum.length) }), el('span', { text: 'שיחות מצטברות פתוחות' })),
 el('div', { cls: 'kpi red' }, el('b', { text: String(g.overdue.length) }), el('span', { text: 'פגישות ממתינות לסימון' }))));
+if (g.leads) {
+w.appendChild(el('div', { cls: 'sec' }, el('h2', { text: 'מתעניינים' }),
+el('button', { cls: 'btn sm ghost', text: 'למתעניינים ›', onclick: function () { S.tab = 'leads'; S.leadId = null; renderApp(); window.scrollTo(0, 0); } })));
+w.appendChild(el('div', { cls: 'kpis' },
+el('button', { cls: 'kpi', onclick: function () { S.tab = 'leads'; S.leadId = null; S.leadFilter = 'פעילים'; renderApp(); } }, el('b', { text: String(g.leads.activeCount) }), el('span', { text: 'פניות פתוחות' })),
+el('button', { cls: 'kpi ' + (g.leads.dueToday.length ? 'red' : 'green'), onclick: function () { S.tab = 'leads'; S.leadId = null; S.leadFilter = 'להיום'; renderApp(); } }, el('b', { text: String(g.leads.dueToday.length) }), el('span', { text: 'לחזור היום' })),
+el('button', { cls: 'kpi amber', onclick: function () { S.tab = 'leads'; S.leadId = null; S.leadFilter = 'קבוצה'; renderApp(); } }, el('b', { text: String(g.leads.groupCount) }), el('span', { text: 'המתנה לקבוצה / חלופה' })),
+el('button', { cls: 'kpi green', onclick: function () { S.tab = 'leads'; S.leadId = null; S.leadFilter = 'הפכו'; renderApp(); } }, el('b', { text: String(g.leads.convertedCount) }), el('span', { text: 'הפכו למטופלים' }))));
+}
 var months = [], d = M.fromISO(t); d.setDate(1);
 for (var i = 5; i >= 0; i--) { var dd = new Date(d.getFullYear(), d.getMonth() - i, 1); months.push(M.toISO(dd).slice(0, 7)); }
 var max = Math.max.apply(null, months.map(function (m) { return g.income[m] || 0; }).concat([1]));
@@ -1856,13 +1990,16 @@ var MIN_OPTS = [5, 10, 15, 20, 30, 45];
 var DAY_OPTS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי'];
 function openAddMenu() {
 var cid = S.tab === 'clients' && S.clientId ? S.clientId : (S.filterClient || '');
-var box = el('div', { cls: 'alist' },
-el('button', { onclick: function () { closeSheet(); newMeetingWizard({ clientId: cid, date: S.tab === 'cal' ? S.date : '' }); } },
-el('span', { cls: 'aic', text: '📅' }), el('span', { cls: 'grow' }, 'פגישה', el('small', { text: 'פגישה מלאה, או שיחה קצרה שמצטברת לפגישה' }))),
-el('button', { onclick: function () { closeSheet(); seriesWizard({ clientId: cid }); } },
-el('span', { cls: 'aic', text: '📦' }), el('span', { cls: 'grow' }, 'סדרה', el('small', { text: 'חבילת פגישות — בדרך כלל יחד עם התשלום' }))),
-el('button', { onclick: function () { closeSheet(); paymentWizard({ clientId: cid }); } },
-el('span', { cls: 'aic', text: '💵' }), el('span', { cls: 'grow' }, 'תשלום', el('small', { text: 'קליטת תשלום וקבלה' }))));
+var leadBtn = el('button', { onclick: function () { closeSheet(); leadWizard(null); } },
+el('span', { cls: 'aic', text: '📋' }), el('span', { cls: 'grow' }, 'מתעניינ/ת חדש/ה', el('small', { text: 'פנייה חדשה ב-10 שניות (שם וטלפון)' })));
+var meetBtn = el('button', { onclick: function () { closeSheet(); newMeetingWizard({ clientId: cid, date: S.tab === 'cal' ? S.date : '' }); } },
+el('span', { cls: 'aic', text: '📅' }), el('span', { cls: 'grow' }, 'פגישה', el('small', { text: 'פגישה מלאה, או שיחה קצרה שמצטברת לפגישה' })));
+var serBtn = el('button', { onclick: function () { closeSheet(); seriesWizard({ clientId: cid }); } },
+el('span', { cls: 'aic', text: '📦' }), el('span', { cls: 'grow' }, 'סדרה', el('small', { text: 'חבילת פגישות, בדרך כלל יחד עם התשלום' })));
+var payBtn = el('button', { onclick: function () { closeSheet(); paymentWizard({ clientId: cid }); } },
+el('span', { cls: 'aic', text: '💵' }), el('span', { cls: 'grow' }, 'תשלום', el('small', { text: 'קליטת תשלום וקבלה' })));
+var items = S.tab === 'leads' ? [leadBtn, meetBtn, serBtn, payBtn] : [meetBtn, leadBtn, serBtn, payBtn];
+var box = el('div', { cls: 'alist' }, items);
 openSheet({ title: 'מה להוסיף?', body: box });
 }
 function openMeeting(id) {
@@ -2704,6 +2841,8 @@ if (t.t === 'meetings') return [r.kind === 'מצטברת' ? 'שיחות מצטב
 if (t.t === 'parts') return ['חלק פגישה', r.clientName + ' · ' + gDate(r.date) + ' · ' + r.minutes + ' דק׳'];
 if (t.t === 'series') return ['סדרה', r.clientName + ' · ' + r.quota + ' × ' + M.shekel(r.price)];
 if (t.t === 'payments') return ['תשלום', r.clientName + ' · ' + M.shekel(r.amount) + ' · ' + gDate(r.date)];
+if (t.t === 'leads') return ['מתעניינ/ת', r.name + (r.product ? ' · ' + r.product : '')];
+if (t.t === 'leadLogs') return ['מעקב מתעניין', (r.leadName || '') + (r.date ? ' · ' + gDate(r.date) : '')];
 return [t.t, r.id];
 }
 function openTrash() {
@@ -2729,7 +2868,9 @@ function openSettings() {
 var keys = [['clinicName', 'שם הקליניקה', 'input'], ['minutes', 'משך פגישה רגילה (דקות)', 'num'], ['price', 'מחיר ברירת מחדל לפגישה (₪)', 'num'], ['pkg', 'פגישות בסדרה (ברירת מחדל)', 'num'],
 ['users', 'משתמשים (מופרדים בפסיק)', 'input'], ['withList', 'עם מי נערכה הפגישה (בפסיקים)', 'input'], ['methods', 'אמצעי תשלום (בפסיקים)', 'input'],
 ['locations', 'מיקומים (בפסיקים)', 'input'], ['freqs', 'תדירויות (בפסיקים)', 'input'],
-['tplReminder', 'תבנית: תזכורת פגישה', 'text'], ['tplPay', 'תבנית: תזכורת תשלום', 'text'], ['tplSeries', 'תבנית: סדרה חדשה', 'text'], ['tplReceipt', 'תבנית: קבלה מוכנה', 'text'], ['tplCancel', 'תבנית: ביטול פגישה', 'text']];
+['leadProducts', 'מוצרים למתעניינים (בפסיקים)', 'input'], ['leadCloseReasons', 'סיבות סגירה למתעניינים (בפסיקים)', 'input'],
+['tplReminder', 'תבנית: תזכורת פגישה', 'text'], ['tplPay', 'תבנית: תזכורת תשלום', 'text'], ['tplSeries', 'תבנית: סדרה חדשה', 'text'], ['tplReceipt', 'תבנית: קבלה מוכנה', 'text'], ['tplCancel', 'תבנית: ביטול פגישה', 'text'],
+['tplLeadMissed', 'תבנית מתעניין: ניסיון חיוג', 'text'], ['tplLeadDetails', 'תבנית מתעניין: שליחת פרטים', 'text'], ['tplLeadClose', 'תבנית מתעניין: סגירה ופרטי תשלום', 'text'], ['tplLeadSecretary', 'תבנית מתעניין: עדכון למזכירה', 'text']];
 var d = {}; keys.forEach(function (k) { d[k[0]] = setting(k[0]) || ''; });
 var rec = openSheet({
 title: 'הגדרות',
@@ -2739,6 +2880,7 @@ keys.forEach(function (k) {
 var inp = k[2] === 'text' ? textarea(d[k[0]], { oninput: function () { d[k[0]] = this.value; } }) : input(d[k[0]], { type: k[2] === 'num' ? 'number' : 'text', oninput: function () { d[k[0]] = this.value; } });
 w.appendChild(field(k[1], inp));
 if (k[0] === 'tplReminder') w.appendChild(el('div', { cls: 'small muted', style: 'margin:-8px 0 14px', text: 'שדות אפשריים: {שם} {איש_קשר} {מועד} {סכום} {פגישות}' }));
+if (k[0] === 'tplLeadMissed') w.appendChild(el('div', { cls: 'small muted', style: 'margin:-8px 0 14px', text: 'שדות למתעניינים: {שם} {מטופל} {מוצר} {טלפון}' }));
 });
 return w;
 },
@@ -2752,6 +2894,646 @@ D.commit('עדכון הגדרות', ops.map(function (o) { return o.id; }).join(
 }
 });
 }
+/* === Leads UI (v7.3) === */
+var LEAD_STATUSES = [
+'טרם דיברנו',
+'בניסיונות קשר',
+'דיברנו - לברר / לשלוח פרטים',
+'דיברנו - חושבים על זה',
+'יקר - חלופה / קבוצה',
+'הפך למטופל/ת',
+'לא רלוונטי'
+];
+var LEAD_BALLS = ['אני חוזרת', 'הם חוזרים', 'מחכה למזכירה', 'לשלוח פרטים / תעודות'];
+var LEAD_LOG_KINDS = [
+{ v: 'שיחה', t: '📞 שיחה שהתקיימה' },
+{ v: 'ניסיון חיוג', t: '📵 ניסיון חיוג (לא ענה)' },
+{ v: 'הודעה', t: '💬 הודעה / שליחת פרטים' },
+{ v: 'העברה למזכירה', t: '📨 העברה למזכירה' }
+];
+function L_(id) { return S.st && S.st.leads ? S.st.leads[id] : null; }
+function daysAgoText(n) {
+if (n <= 0) return 'היום';
+if (n === 1) return 'אתמול';
+if (n === 2) return 'לפני יומיים';
+return 'לפני ' + n + ' ימים';
+}
+function gapDaysText(n) {
+if (n === 0) return 'באותו יום';
+if (n === 1) return 'עבר יום אחד';
+if (n === 2) return 'עברו יומיים';
+return 'עברו ' + n + ' ימים';
+}
+function leadStatusMeta(L) {
+var s = L.l.status || 'טרם דיברנו';
+if (L.dueToday) return { bar: 'var(--coral)', chipCls: 'red', short: s };
+if (s === 'טרם דיברנו') return { bar: 'var(--petrol)', chipCls: 'teal', short: 'טרם דיברנו' };
+if (s === 'בניסיונות קשר') return { bar: 'var(--saffron)', chipCls: 'amber', short: 'בניסיונות קשר' };
+if (s === 'דיברנו - לברר / לשלוח פרטים') return { bar: 'var(--saffron)', chipCls: 'amber', short: 'לברר / לשלוח פרטים' };
+if (s === 'דיברנו - חושבים על זה') return { bar: 'var(--saffron)', chipCls: 'amber', short: 'חושבים על זה' };
+if (s === 'יקר - חלופה / קבוצה') return { bar: '#7A4FB5', chipCls: 'purple', short: 'יקר - חלופה / קבוצה' };
+if (s === 'הפך למטופל/ת') return { bar: 'var(--leaf)', chipCls: 'green', short: 'הפך למטופל/ת' };
+return { bar: '#94A3B8', chipCls: '', short: 'לא רלוונטי' };
+}
+function sortedLeads() {
+if (!S.st || !S.st.leadsList) return [];
+return S.st.leadsList.slice().sort(function (a, b) {
+if (a.dueToday !== b.dueToday) return a.dueToday ? -1 : 1;
+if (a.closed !== b.closed) return a.closed ? 1 : -1;
+if (a.dueToday && b.dueToday) {
+var nd = String(a.l.nextDate || '').localeCompare(String(b.l.nextDate || ''));
+if (nd) return nd;
+}
+var aNew = a.l.status === 'טרם דיברנו' ? 0 : 1;
+var bNew = b.l.status === 'טרם דיברנו' ? 0 : 1;
+if (aNew !== bNew) return aNew - bNew;
+if (a.l.nextDate && b.l.nextDate) {
+var nd2 = a.l.nextDate.localeCompare(b.l.nextDate);
+if (nd2) return nd2;
+} else if (a.l.nextDate || b.l.nextDate) {
+return a.l.nextDate ? -1 : 1;
+}
+return String(b.lastTouchDate || '').localeCompare(String(a.lastTouchDate || '')) ||
+String(a.l.name || '').localeCompare(String(b.l.name || ''), 'he');
+});
+}
+function leadsScreen() {
+var w = el('div');
+var all = sortedLeads();
+var gL = S.st.g.leads || { dueToday: [], activeCount: 0, newCount: 0, groupCount: 0, convertedCount: 0 };
+if (gL.dueToday.length) {
+var onDue = S.leadFilter === 'להיום';
+w.appendChild(el('div', { cls: 'banner amber', style: 'margin-top:0;margin-bottom:10px' },
+el('span', { text: '🔔' }),
+el('span', { cls: 'grow', text: gL.dueToday.length === 1 ? 'פנייה אחת ממתינה לטיפול היום' : gL.dueToday.length + ' פניות ממתינות לטיפול היום' }),
+el('button', { cls: 'btn sm ghost', text: onDue ? 'הצג פעילים' : 'הצג רק להיום', onclick: function () { S.leadFilter = onDue ? 'פעילים' : 'להיום'; renderMain(); } })));
+}
+var q = input(S.leadSearch, { cls: 'search', type: 'search', placeholder: 'חיפוש מתעניינ/ת לפי שם, מטופל, טלפון או מפנה…', oninput: function () { S.leadSearch = q.value; drawList(); } });
+w.appendChild(el('div', { cls: 'row', style: 'flex-wrap:wrap;gap:8px' },
+el('div', { cls: 'grow', style: 'min-width:200px' }, q),
+el('button', { cls: 'btn primary', text: '＋ מתעניינ/ת', onclick: function () { leadWizard(null); } })));
+var thinkCnt = all.filter(function (L) { return L.l.status === 'דיברנו - חושבים על זה' || L.l.status === 'דיברנו - לברר / לשלוח פרטים' || L.l.status === 'בניסיונות קשר'; }).length;
+var filterDefs = [
+['פעילים', 'פעילים (' + gL.activeCount + ')'],
+['להיום', 'לחזור היום (' + gL.dueToday.length + ')'],
+['טרם דיברנו', 'טרם דיברנו (' + gL.newCount + ')'],
+['אחרי שיחה', 'אחרי שיחה (' + thinkCnt + ')'],
+['קבוצה', 'יקר / קבוצה (' + gL.groupCount + ')'],
+['הפכו', 'הפכו למטופלים (' + gL.convertedCount + ')'],
+['לא רלוונטי', 'לא רלוונטי'],
+['הכל', 'הכל (' + all.length + ')']
+];
+var fbar = el('div', { cls: 'leadFilters' });
+filterDefs.forEach(function (f) {
+fbar.appendChild(el('button', { type: 'button', cls: S.leadFilter === f[0] ? 'on' : '', onclick: function () { S.leadFilter = f[0]; renderMain(); } }, f[1]));
+});
+w.appendChild(fbar);
+var owners = [];
+all.forEach(function (L) { if (L.l.owner && owners.indexOf(L.l.owner) < 0) owners.push(L.l.owner); });
+if (owners.length > 1) {
+var obar = el('div', { cls: 'chips', style: 'margin-top:8px' });
+obar.appendChild(el('button', { type: 'button', cls: 'btn sm ' + (!S.leadOwner ? 'primary' : 'ghost'), text: 'כל האחראיות', onclick: function () { S.leadOwner = ''; renderMain(); } }));
+owners.forEach(function (ow) {
+obar.appendChild(el('button', { type: 'button', cls: 'btn sm ' + (S.leadOwner === ow ? 'primary' : 'ghost'), text: '👤 ' + ow, onclick: function () { S.leadOwner = ow; renderMain(); } }));
+});
+w.appendChild(obar);
+}
+var box = el('div', { style: 'margin-top:12px' });
+w.appendChild(box);
+function matchFilter(L) {
+var s = L.l.status || 'טרם דיברנו';
+if (S.leadOwner && L.l.owner !== S.leadOwner) return false;
+if (S.leadFilter === 'פעילים') return !L.closed;
+if (S.leadFilter === 'להיום') return L.dueToday;
+if (S.leadFilter === 'טרם דיברנו') return s === 'טרם דיברנו';
+if (S.leadFilter === 'אחרי שיחה') return s === 'דיברנו - חושבים על זה' || s === 'דיברנו - לברר / לשלוח פרטים' || s === 'בניסיונות קשר';
+if (S.leadFilter === 'קבוצה') return s === 'יקר - חלופה / קבוצה';
+if (S.leadFilter === 'הפכו') return s === 'הפך למטופל/ת';
+if (S.leadFilter === 'לא רלוונטי') return s === 'לא רלוונטי';
+return true;
+}
+function drawList() {
+clear(box);
+var term = String(S.leadSearch || '').trim().toLowerCase();
+var rows = all.filter(function (L) {
+if (!matchFilter(L)) return false;
+if (!term) return true;
+var l = L.l;
+var hay = [l.name, l.patientName, l.phone, l.phone2, l.referrer, l.product, l.address, l.story, l.notes].join(' ').toLowerCase();
+return hay.indexOf(term) >= 0;
+});
+if (!rows.length) {
+box.appendChild(el('div', { cls: 'card empty' },
+el('div', { text: all.length ? 'לא נמצאו מתעניינים בסינון הזה' : 'עדיין אין מתעניינים במערכת' }),
+el('button', { cls: 'btn primary', text: '＋ הוספת מתעניינ/ת חדש/ה', onclick: function () { leadWizard(null); } })));
+return;
+}
+rows.forEach(function (L) {
+var l = L.l, meta = leadStatusMeta(L);
+var title = l.name + (l.patientName ? ' · עבור ' + l.patientName : '');
+var subParts = [l.status || 'טרם דיברנו'];
+if (l.ball && !L.closed) subParts.push('של מי הכדור: ' + l.ball);
+else if (l.closeReason && l.status === 'לא רלוונטי') subParts.push('סיבה: ' + l.closeReason);
+var metaParts = [];
+if (L.callCount) {
+var lc = L.lastCall;
+metaParts.push('שיחה ' + L.callCount + ' (' + daysAgoText(L.daysSinceLast) + ')');
+if (lc && lc._gapDays !== null) metaParts.push(gapDaysText(lc._gapDays) + ' משיחה ' + (L.callCount - 1));
+} else {
+metaParts.push('טרם בוצעה שיחה · ' + daysAgoText(L.daysSinceInquiry));
+}
+if (l.referrer) metaParts.push('מפנה: ' + l.referrer);
+if (L.hasTranscript) metaParts.push('יש תמלול');
+var side = el('div', { cls: 'lside' });
+if (L.dueToday) side.appendChild(el('span', { cls: 'chip red', text: L.overdueFollowup ? 'עבר המועד (' + gDate(l.nextDate, false) + ')' : 'לחזור היום' }));
+else if (l.nextDate && !L.closed) side.appendChild(el('span', { cls: 'chip line', text: 'מעקב ' + gDate(l.nextDate, false) }));
+else if (L.stale) side.appendChild(el('span', { cls: 'chip amber', text: 'ללא קשר ' + L.daysSinceLast + ' ימים' }));
+if (L.callCount) side.appendChild(el('span', { cls: 'chip teal', text: 'שיחה ' + L.callCount }));
+else if (l.status === 'טרם דיברנו') side.appendChild(el('span', { cls: 'chip green', text: 'חדשה' }));
+if (l.status === 'יקר - חלופה / קבוצה') side.appendChild(el('span', { cls: 'chip purple', text: 'קבוצה / חלופה' }));
+if (l.product && !(l.status === 'יקר - חלופה / קבוצה' && l.product === 'קבוצה')) side.appendChild(el('span', { cls: 'chip', text: l.product }));
+if (l.owner && l.owner !== 'רותי') side.appendChild(el('span', { cls: 'chip line', text: 'אחראית: ' + l.owner }));
+box.appendChild(el('button', { cls: 'lcard', style: '--lc:' + meta.bar, onclick: function () { S.scroll.leads = window.scrollY; S.leadId = l.id; renderMain(); window.scrollTo(0, 0); } },
+el('div', { cls: 'lbar' }),
+el('div', { cls: 'lbd' },
+el('div', { cls: 'lnm', text: title }),
+el('div', { cls: 'lsub', text: subParts.join(' · ') }),
+el('div', { cls: 'lmeta', text: metaParts.join(' · ') })),
+side));
+});
+}
+drawList();
+return w;
+}
+function leadCard(L) {
+var l = L.l, w = el('div');
+w.appendChild(el('button', { cls: 'back', onclick: function () { S.leadId = null; renderMain(); window.scrollTo(0, S.scroll.leads || 0); } }, '› כל המתעניינים'));
+var heroSub = [l.patientName ? 'עבור ' + l.patientName : '', l.address, l.referrer ? 'מפנה: ' + l.referrer : ''].filter(Boolean).join(' · ');
+var pills = el('div', { cls: 'heroPills' });
+if (l.product) pills.appendChild(el('span', { cls: 'heroPill', text: l.product }));
+pills.appendChild(el('span', { cls: 'heroPill', text: L.callCount ? ('שיחה ' + L.callCount + ' · ' + daysAgoText(L.daysSinceLast)) : ('טרם בוצעה שיחה · ' + daysAgoText(L.daysSinceInquiry)) }));
+if (l.ball && !L.closed) pills.appendChild(el('span', { cls: 'heroPill', text: 'של מי הכדור: ' + l.ball }));
+if (l.nextDate && !L.closed) pills.appendChild(el('span', { cls: 'heroPill' + (L.dueToday ? ' accent' : ''), text: (L.dueToday ? '🔔 לחזור: ' : 'מעקב: ') + bothDates(l.nextDate) }));
+if (l.owner) pills.appendChild(el('span', { cls: 'heroPill', text: 'אחראית: ' + l.owner }));
+var hero = el('div', { cls: 'hero' },
+el('div', { cls: 'row', style: 'align-items:flex-start' },
+el('div', { cls: 'grow' }, el('h1', { text: l.name }), heroSub ? el('div', { cls: 'sub', text: heroSub }) : null),
+el('span', { cls: 'heroPill accent', text: l.status || 'טרם דיברנו' })),
+pills);
+var cts = el('div', { cls: 'contacts' });
+add(cts, contactRow(l.name, l.phone, 'טלפון ראשי'));
+add(cts, contactRow('טלפון נוסף', l.phone2, 'טלפון נוסף'));
+if (l.email) cts.appendChild(el('div', { cls: 'contact' }, el('span', { cls: 'grow', text: l.email }),
+el('a', { href: 'mailto:' + l.email, target: '_blank', 'aria-label': 'אימייל', text: '✉️' })));
+if (cts.children.length) hero.appendChild(cts);
+w.appendChild(hero);
+if (l.clientId && C_(l.clientId)) {
+var linked = C_(l.clientId);
+w.appendChild(el('div', { cls: 'banner green' },
+el('span', { cls: 'grow', text: '✓ מתעניינ/ת זה הפך למטופל/ת פעיל: ' + linked.c.name }),
+el('button', { cls: 'btn sm ok', text: '👤 לכרטיס המטופל/ת', onclick: function () { S.tab = 'clients'; S.clientId = linked.c.id; S.leadId = null; renderApp(); window.scrollTo(0, 0); } })));
+} else if (L.dueToday) {
+w.appendChild(el('div', { cls: 'banner red' },
+el('span', { cls: 'grow', text: L.overdueFollowup ? 'מועד החזרה עבר (' + bothDates(l.nextDate) + ')' : 'מועד החזרה הוא היום' }),
+el('button', { cls: 'btn sm primary', text: '＋ תיעוד שיחה', onclick: function () { leadLogWizard(L, null); } })));
+}
+var actions = el('div', { cls: 'actGrid' },
+el('button', { cls: 'btn primary', onclick: function () { leadLogWizard(L, null); } }, '＋ תיעוד שיחה / מעקב'),
+el('button', { cls: 'btn', onclick: function () { openLeadMessage(L); } }, '💬 הודעה מוכנה'),
+(!l.clientId && l.status !== 'הפך למטופל/ת') ? el('button', { cls: 'btn money', onclick: function () { convertLeadWizard(L); } }, '✓ הפיכה למטופל/ת') : null,
+el('button', { cls: 'btn ghost', onclick: function () { leadWizard(l); } }, '✏️ עריכת פרטים'));
+w.appendChild(actions);
+w.appendChild(el('div', { cls: 'sec' },
+el('h2', { text: 'תוכן השיחות והסיפור' }),
+el('button', { cls: 'btn sm ghost', text: '✏️ עדכון', onclick: function () { editLeadStory(L); } })));
+w.appendChild(el('div', { cls: 'storyGrid' },
+el('div', { cls: 'storyBox' }, el('h3', { text: 'הסיפור שלהם' }), el('p', { cls: l.story ? '' : 'muted', text: l.story || 'טרם נכתב, לחצו "עדכון" להוספה' })),
+el('div', { cls: 'storyBox' }, el('h3', { text: 'מה הוסבר והוצע' }), el('p', { cls: l.offered ? '' : 'muted', text: l.offered || 'טרם נכתב' })),
+el('div', { cls: 'storyBox' }, el('h3', { text: 'התנגדויות / התלבטויות' }), el('p', { cls: l.objections ? '' : 'muted', text: l.objections || 'טרם נכתב' }))));
+var tlSubtitle = (L.callCount ? (L.callCount === 1 ? 'שיחה אחת' : L.callCount + ' שיחות') : 'ללא שיחות עדיין') +
+' · סה״כ ' + (L.daysSinceInquiry === 0 ? 'מהיום' : L.daysSinceInquiry === 1 ? 'יום אחד מפנייה ראשונה' : L.daysSinceInquiry + ' ימים מפנייה ראשונה');
+w.appendChild(el('div', { cls: 'sec' },
+el('h2', { text: 'ציר השיחות והמעקבים' }),
+el('span', { cls: 'cnt', text: String(L.logs.length) })));
+var tlCard = el('div', { cls: 'card' },
+el('div', { cls: 'row', style: 'margin-bottom:12px;flex-wrap:wrap' },
+el('span', { cls: 'small muted grow', text: tlSubtitle }),
+el('button', { cls: 'btn sm primary', text: '＋ תיעוד שיחה', onclick: function () { leadLogWizard(L, null); } })));
+if (!L.logs.length) {
+tlCard.appendChild(el('div', { cls: 'empty', style: 'padding:16px 8px', text: 'עדיין אין שיחות או מעקבים מתועדים. לחצו על "＋ תיעוד שיחה" אחרי השיחה הראשונה.' }));
+} else {
+L.logs.slice().reverse().forEach(function (lg) {
+var isCall = lg.kind === 'שיחה';
+var head = el('div', { cls: 'tlHead' },
+isCall ? el('span', { cls: 'chip teal', text: 'שיחה ' + lg._callNum }) : el('span', { cls: 'chip', text: lg.kind === 'ניסיון חיוג' ? 'ניסיון חיוג (לא נספר כשיחה)' : lg.kind }),
+el('b', { text: bothDates(lg.date) + (lg.time ? ' · ' + lg.time : '') }),
+lg.who ? el('span', { cls: 'small muted', text: '· ' + lg.who }) : null,
+el('span', { cls: 'grow' }),
+el('button', { cls: 'btn sm ghost', text: '✏️', 'aria-label': 'עריכת מעקב', onclick: function () { leadLogWizard(L, lg); } }));
+var item = el('div', { cls: 'tlItem' + (isCall ? '' : ' missed') }, head);
+if (isCall && lg._gapDays !== null) {
+item.appendChild(el('div', { cls: 'tlGap', text: '⏱️ ' + gapDaysText(lg._gapDays) + ' מאז שיחה ' + (lg._callNum - 1) }));
+}
+if (lg.summary) item.appendChild(el('p', { cls: 'tlSum', text: lg.summary }));
+if (String(lg.transcript || '').trim()) {
+var det = el('details', { cls: 'tlTrans' },
+el('summary', { text: '📄 הצגת תמלול מלא' + (isCall ? ' של שיחה ' + lg._callNum : '') }),
+el('div', { cls: 'tlTransBody', text: lg.transcript }),
+el('div', { style: 'margin-top:8px' },
+el('button', { cls: 'btn sm ghost', text: '📋 העתקת התמלול', onclick: function () {
+var ok = false;
+try { if (navigator.clipboard) { navigator.clipboard.writeText(lg.transcript); ok = true; } } catch (e) {}
+toast(ok ? 'התמלול הועתק ✓' : 'סמנו והעתיקו ידנית');
+} })));
+item.appendChild(det);
+}
+tlCard.appendChild(item);
+});
+}
+w.appendChild(tlCard);
+var kv = el('dl', { cls: 'kv' });
+[['תאריך פנייה ראשון', l.inquiryDate ? bothDates(l.inquiryDate) : ''], ['כתובת / עיר', l.address], ['גורם מפנה ופרטיו', l.referrer],
+['סיבת סגירה', l.closeReason], ['הערות נוספות', l.notes]].forEach(function (r) {
+if (!r[1]) return;
+kv.appendChild(el('dt', { text: r[0] })); kv.appendChild(el('dd', { style: 'white-space:pre-line', text: String(r[1]) }));
+});
+if (kv.children.length) {
+w.appendChild(el('div', { cls: 'sec' }, el('h2', { text: 'פרטים נוספים' })));
+w.appendChild(el('div', { cls: 'card' }, kv));
+}
+w.appendChild(el('div', { style: 'margin-top:16px' },
+el('button', { cls: 'btn danger wide', text: '🗑️ מחיקת מתעניינ/ת', onclick: function () { deleteLead(L); } })));
+return w;
+}
+function quickDateBar(d, key, redraw) {
+var t = M.todayISO();
+var presets = [
+{ v: t, t: 'היום' },
+{ v: M.addDays(t, 1), t: 'מחר' },
+{ v: M.addDays(t, 3), t: 'עוד 3 ימים' },
+{ v: M.addDays(t, 7), t: 'עוד שבוע' },
+{ v: '', t: 'ללא תאריך' }
+];
+var box = el('div', { cls: 'opt', style: 'margin-bottom:8px' });
+presets.forEach(function (p) {
+box.appendChild(el('button', { type: 'button', cls: (d[key] || '') === p.v ? 'on' : '', onclick: function () { d[key] = p.v; redraw(); } }, p.t));
+});
+return box;
+}
+function leadWizard(l) {
+var isNew = !l;
+var prods = list(setting('leadProducts') || 'טיפול אישי,הדרכת הורים,אבחון,קבוצה');
+var closeReasons = list(setting('leadCloseReasons') || 'מחיר,מיקום / שעות,פנו למקום אחר,ללא מענה,אחר');
+var uList = users();
+var defOwner = uList.indexOf('רותי') >= 0 ? 'רותי' : (who() || uList[0] || '');
+var d = l ? Object.assign({}, l) : {
+name: '', patientName: '', status: 'טרם דיברנו', phone: '', phone2: '', email: '', address: '',
+referrer: '', product: prods[0] || '', owner: defOwner, inquiryDate: M.todayISO(),
+nextDate: M.todayISO(), ball: 'אני חוזרת', story: '', offered: '', objections: '', closeReason: '', notes: ''
+};
+var err = '', saving = false;
+var rec = openSheet({
+title: isNew ? 'מתעניינ/ת חדש/ה (10 שניות)' : 'עריכת פרטי ' + l.name,
+body: function () {
+var w = el('div');
+if (err) w.appendChild(el('div', { cls: 'err', text: err }));
+w.appendChild(el('div', { cls: 'two' },
+field('שם הפונה *', input(d.name, { placeholder: 'למשל: אמא שרה', autocomplete: 'off', oninput: function () { d.name = this.value; } })),
+field('טלפון ראשי', input(d.phone, { type: 'tel', inputmode: 'tel', placeholder: '050-...', oninput: function () { d.phone = this.value; } }))));
+w.appendChild(field('מוצר מבוקש', options(prods, d.product, function (v) { d.product = v; })));
+w.appendChild(field('סטטוס', options(LEAD_STATUSES, d.status, function (v) {
+d.status = v;
+if (v === 'הפך למטופל/ת' || v === 'לא רלוונטי') d.nextDate = '';
+rec.fill();
+})));
+if (d.status === 'לא רלוונטי') {
+w.appendChild(field('סיבת סגירה', options(closeReasons, d.closeReason, function (v) { d.closeReason = v; })));
+}
+if (d.status !== 'הפך למטופל/ת' && d.status !== 'לא רלוונטי') {
+w.appendChild(field('של מי הכדור?', options([{ v: '', t: 'ללא' }].concat(LEAD_BALLS.map(function (b) { return { v: b, t: b }; })), d.ball, function (v) { d.ball = v; })));
+w.appendChild(field('מתי לחזור / מעקב הבא', el('div', {}, quickDateBar(d, 'nextDate', function () { rec.fill(); }), dateInput(d.nextDate, function (v) { d.nextDate = v; }))));
+}
+w.appendChild(field('אחראית טיפול', options(uList, d.owner, function (v) { d.owner = v; })));
+var moreBody = el('div', { cls: 'leadFoldBody' },
+field('שם המטופל/ת (כשפונים עבור ילד)', input(d.patientName, { placeholder: 'שם הילד/ה וגיל', autocomplete: 'off', oninput: function () { d.patientName = this.value; } })),
+el('div', { cls: 'two' },
+field('טלפון נוסף / נייח', input(d.phone2, { type: 'tel', inputmode: 'tel', oninput: function () { d.phone2 = this.value; } })),
+field('אימייל', input(d.email, { type: 'email', inputmode: 'email', oninput: function () { d.email = this.value; } }))),
+field('תאריך פנייה ראשון', dateInput(d.inquiryDate, function (v) { d.inquiryDate = v; })),
+field('כתובת / עיר מגורים', textarea(d.address, { style: 'min-height:54px', oninput: function () { d.address = this.value; } })),
+field('גורם מפנה ופרטיו', textarea(d.referrer, { style: 'min-height:54px', placeholder: 'מאיפה הגיעו ופרטי המפנה', oninput: function () { d.referrer = this.value; } })),
+field('הסיפור שלהם', textarea(d.story, { oninput: function () { d.story = this.value; } })),
+field('מה הוסבר והוצע', textarea(d.offered, { oninput: function () { d.offered = this.value; } })),
+field('התנגדויות / התלבטויות', textarea(d.objections, { oninput: function () { d.objections = this.value; } })),
+field('הערות נוספות', textarea(d.notes, { oninput: function () { d.notes = this.value; } })));
+var fold = el('details', { cls: 'leadFold' }, el('summary', { text: isNew ? '+ עוד פרטים אם יש זמן עכשיו (מטופל, מפנה, כתובת, סיפור)' : 'פרטים מלאים (מטופל, מפנה, כתובת, סיפור)' }), moreBody);
+if (!isNew) fold.open = true;
+w.appendChild(fold);
+return w;
+},
+footer: function () {
+return [
+el('button', { cls: 'btn ghost', text: 'ביטול', onclick: function () { closeSheet(rec); } }),
+el('button', { cls: 'btn primary', text: isNew ? 'שמירה ופתיחת כרטיס' : 'שמירה', onclick: save })
+];
+}
+});
+function save() {
+if (saving) return;
+var nm = String(d.name || '').trim();
+if (!nm) { err = 'יש להזין שם פונה'; rec.fill(); return; }
+if (d.email && !/^\S+@\S+\.\S+$/.test(d.email)) { err = 'כתובת אימייל לא תקינה'; rec.fill(); return; }
+var keys = ['name', 'patientName', 'status', 'phone', 'phone2', 'email', 'address', 'referrer', 'product', 'owner', 'inquiryDate', 'nextDate', 'ball', 'story', 'offered', 'objections', 'closeReason', 'notes'];
+var data = {};
+keys.forEach(function (k) { data[k] = d[k] === undefined ? '' : d[k]; });
+data.name = nm;
+saving = true;
+if (isNew) {
+var id = uid('d');
+D.commit('מתעניינ/ת חדש/ה', data.name, [op('leads', 'insert', id, data)], { msg: 'נשמר ✓' }).then(function () {
+saving = false; closeSheet(rec);
+S.tab = 'leads'; S.leadId = id; renderApp(); window.scrollTo(0, 0);
+}).catch(function (e) { saving = false; err = e && e.message || String(e); rec.fill(); });
+return;
+}
+var changed = {};
+keys.forEach(function (k) { if (String(l[k] === undefined ? '' : l[k]) !== String(data[k])) changed[k] = data[k]; });
+if (!Object.keys(changed).length) { saving = false; closeSheet(rec); toast('אין שינויים'); return; }
+D.commit('עדכון פרטי מתעניינ/ת', data.name, [op('leads', 'update', l, changed)]).then(function () {
+saving = false; closeSheet(rec);
+}).catch(function (e) { saving = false; err = e && e.message || String(e); rec.fill(); });
+}
+}
+function editLeadStory(L) {
+var l = L.l;
+var d = { story: l.story || '', offered: l.offered || '', objections: l.objections || '' };
+var rec = openSheet({
+title: 'תוכן השיחות · ' + l.name,
+body: function () {
+return el('div', {},
+el('div', { cls: 'small muted', style: 'margin-bottom:10px', text: 'טיפ לטאבלט: אפשר ללחוץ על המיקרופון במקלדת ולהכתיב בקול.' }),
+field('הסיפור שלהם', textarea(d.story, { style: 'min-height:92px', oninput: function () { d.story = this.value; } })),
+field('מה הוסבר והוצע', textarea(d.offered, { style: 'min-height:84px', oninput: function () { d.offered = this.value; } })),
+field('התנגדויות / התלבטויות', textarea(d.objections, { style: 'min-height:84px', oninput: function () { d.objections = this.value; } })));
+},
+footer: function () {
+return [
+el('button', { cls: 'btn ghost', text: 'ביטול', onclick: function () { closeSheet(rec); } }),
+el('button', { cls: 'btn primary', text: 'שמירה', onclick: function () {
+D.commit('עדכון סיפור והתנגדויות', l.name, [op('leads', 'update', l, d)]).then(function () { closeSheet(rec); }).catch(function () {});
+} })
+];
+}
+});
+}
+function leadLogWizard(L, existing) {
+var l = L.l, isNew = !existing;
+var closeReasons = list(setting('leadCloseReasons') || 'מחיר,מיקום / שעות,פנו למקום אחר,ללא מענה,אחר');
+var now = new Date();
+var nowTime = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
+var d = existing ? {
+date: existing.date, time: existing.time || '', kind: existing.kind || 'שיחה',
+who: existing.who || who() || l.owner || '', summary: existing.summary || '', transcript: existing.transcript || '',
+status: l.status || 'טרם דיברנו', ball: l.ball || '', nextDate: l.nextDate || '', closeReason: l.closeReason || ''
+} : {
+date: M.todayISO(), time: nowTime, kind: 'שיחה',
+who: who() || l.owner || '', summary: '', transcript: '',
+status: l.status === 'טרם דיברנו' ? 'דיברנו - חושבים על זה' : (l.status || 'דיברנו - חושבים על זה'),
+ball: l.ball || 'אני חוזרת', nextDate: M.addDays(M.todayISO(), 3), closeReason: l.closeReason || ''
+};
+var err = '', saving = false;
+var nextCallNum = L.callCount + 1;
+var rec = openSheet({
+title: function () {
+return (isNew ? 'תיעוד מעקב · ' : 'עריכת מעקב · ') + l.name;
+},
+body: function () {
+var w = el('div');
+if (err) w.appendChild(el('div', { cls: 'err', text: err }));
+if (isNew && d.kind === 'שיחה') {
+w.appendChild(el('div', { cls: 'banner teal', style: 'margin-top:0;margin-bottom:12px', text: 'שיחה זו תמוספר אוטומטית: שיחה ' + nextCallNum }));
+}
+w.appendChild(field('סוג הפעולה', options(LEAD_LOG_KINDS, d.kind, function (v) {
+d.kind = v;
+if (isNew && v === 'ניסיון חיוג' && l.status === 'טרם דיברנו') d.status = 'בניסיונות קשר';
+rec.fill();
+})));
+w.appendChild(el('div', { cls: 'two' },
+field('תאריך', dateInput(d.date, function (v) { d.date = v; })),
+field('שעה', timeInput(d.time, function (v) { d.time = v; }))));
+if (isNew) {
+w.appendChild(field('עדכון סטטוס: איפה זה אוחז עכשיו?', options(LEAD_STATUSES.filter(function (s) { return s !== 'הפך למטופל/ת'; }), d.status, function (v) {
+d.status = v;
+if (v === 'לא רלוונטי') d.nextDate = '';
+rec.fill();
+})));
+if (d.status === 'לא רלוונטי') {
+w.appendChild(field('סיבת סגירה', options(closeReasons, d.closeReason, function (v) { d.closeReason = v; })));
+} else {
+w.appendChild(field('של מי הכדור עכשיו?', options([{ v: '', t: 'ללא' }].concat(LEAD_BALLS.map(function (b) { return { v: b, t: b }; })), d.ball, function (v) { d.ball = v; })));
+w.appendChild(field('תאריך מעקב הבא', el('div', {}, quickDateBar(d, 'nextDate', function () { rec.fill(); }), dateInput(d.nextDate, function (v) { d.nextDate = v; }))));
+}
+}
+w.appendChild(field('תקציר ומה סיכמנו', textarea(d.summary, { style: 'min-height:88px', placeholder: 'מה היה בשיחה, מה סיכמנו ומה הצעד הבא…', oninput: function () { d.summary = this.value; } })));
+var transTa = textarea(d.transcript, { style: 'min-height:105px', placeholder: 'אפשר להדביק כאן תמלול מלא (יישמר מקופל בציר הזמן כדי לא להעמיס על המסך)…', oninput: function () { d.transcript = this.value; } });
+var pasteBtn = el('button', { type: 'button', cls: 'btn sm ghost', style: 'margin-bottom:6px', text: '📋 הדבקת תמלול מהלוח', onclick: function () {
+if (navigator.clipboard && navigator.clipboard.readText) {
+navigator.clipboard.readText().then(function (txt) {
+if (!txt) { toast('הלוח ריק כרגע'); return; }
+d.transcript = (d.transcript ? d.transcript + '\n' : '') + txt;
+transTa.value = d.transcript;
+toast('התמלול הודבק ✓');
+}).catch(function () { toast('לחצו לחיצה ארוכה בתוך התיבה ובחרו "הדבק"'); });
+} else {
+toast('לחצו לחיצה ארוכה בתוך התיבה ובחרו "הדבק"');
+}
+} });
+w.appendChild(field('תמלול מלא של השיחה (רשות)', el('div', {}, pasteBtn, transTa)));
+return w;
+},
+footer: function () {
+var btns = [];
+if (!isNew) btns.push(el('button', { cls: 'btn danger', text: 'מחיקה', onclick: function () { deleteLeadLog(L, existing, rec); } }));
+else btns.push(el('button', { cls: 'btn ghost', text: 'ביטול', onclick: function () { closeSheet(rec); } }));
+btns.push(el('button', { cls: 'btn primary', text: isNew ? (d.kind === 'שיחה' ? 'שמירת שיחה ' + nextCallNum : 'שמירת מעקב') : 'שמירה', onclick: save }));
+return btns;
+}
+});
+function save() {
+if (saving) return;
+if (!d.date) { err = 'חסר תאריך'; rec.fill(); return; }
+saving = true;
+if (isNew) {
+var ops = [op('leadLogs', 'insert', uid('k'), {
+leadId: l.id, date: d.date, time: d.time, kind: d.kind, who: d.who || who(),
+summary: d.summary, transcript: d.transcript
+})];
+var leadPatch = {};
+if (d.status !== l.status) leadPatch.status = d.status;
+if (d.status !== 'לא רלוונטי') {
+if ((d.ball || '') !== (l.ball || '')) leadPatch.ball = d.ball || '';
+if ((d.nextDate || '') !== (l.nextDate || '')) leadPatch.nextDate = d.nextDate || '';
+} else {
+leadPatch.nextDate = '';
+if ((d.closeReason || '') !== (l.closeReason || '')) leadPatch.closeReason = d.closeReason || '';
+}
+if (Object.keys(leadPatch).length) ops.push(op('leads', 'update', l, leadPatch));
+D.commit(d.kind === 'שיחה' ? 'תיעוד שיחה עם מתעניינ/ת' : 'תיעוד מעקב מתעניינ/ת', l.name + ' · ' + gDate(d.date), ops, { msg: 'נשמר ✓' }).then(function () {
+saving = false; closeSheet(rec);
+}).catch(function (e) { saving = false; err = e && e.message || String(e); rec.fill(); });
+return;
+}
+D.commit('עריכת מעקב מתעניינ/ת', l.name + ' · ' + gDate(d.date), [op('leadLogs', 'update', existing, {
+date: d.date, time: d.time, kind: d.kind, who: d.who, summary: d.summary, transcript: d.transcript
+})]).then(function () {
+saving = false; closeSheet(rec);
+}).catch(function (e) { saving = false; err = e && e.message || String(e); rec.fill(); });
+}
+}
+function deleteLeadLog(L, lg, parentRec) {
+confirmBox('מחיקת מעקב', 'למחוק את המעקב מ-' + bothDates(lg.date) + '?\nאפשר לשחזר מסל המחזור או בכפתור "ביטול".', 'מחיקה', true).then(function (y) {
+if (!y) return;
+if (parentRec) closeSheet(parentRec);
+D.commit('מחיקת מעקב מתעניינ/ת', L.l.name + ' · ' + gDate(lg.date), [op('leadLogs', 'delete', lg)], { msg: 'נמחק' }).catch(function () {});
+});
+}
+function deleteLead(L) {
+var l = L.l;
+confirmBox('מחיקת מתעניינ/ת', 'למחוק את ' + l.name + (L.logs.length ? ' (כולל ' + L.logs.length + ' מעקבים)' : '') + '?\nאפשר לשחזר בכל רגע מסל המחזור או בכפתור "ביטול".', 'מחיקה', true).then(function (y) {
+if (!y) return;
+S.leadId = null;
+D.commit('מחיקת מתעניינ/ת', l.name, [op('leads', 'delete', l)], { msg: 'נמחק' }).catch(function () {});
+});
+}
+function openLeadMessage(L, tplKey) {
+var l = L.l;
+var vars = { 'שם': l.name, 'מטופל': l.patientName || l.name, 'מוצר': l.product || 'טיפול', 'טלפון': l.phone || '' };
+var tpls = [
+['tplLeadMissed', 'ניסיון חיוג'],
+['tplLeadDetails', 'שליחת פרטים'],
+['tplLeadClose', 'סגירה ופרטי תשלום'],
+['tplLeadSecretary', 'עדכון למזכירה']
+];
+var d = { key: tplKey || (l.status === 'טרם דיברנו' || l.status === 'בניסיונות קשר' ? 'tplLeadMissed' : 'tplLeadDetails'), text: '' };
+function fill() { d.text = M.fillTemplate(setting(d.key), vars); }
+fill();
+var rec = openSheet({
+title: 'הודעה · ' + l.name,
+body: function () {
+var w = el('div');
+w.appendChild(options(tpls.map(function (t) { return { v: t[0], t: t[1] }; }), d.key, function (v) { d.key = v; fill(); rec.fill(); }));
+var ta = textarea(d.text, { oninput: function () { d.text = ta.value; }, style: 'margin-top:12px;min-height:115px' });
+w.appendChild(ta);
+var a = el('div', { cls: 'alist', style: 'margin-top:12px' });
+if (d.key !== 'tplLeadSecretary') {
+function addCh(label, ph) {
+if (!ph) return;
+a.appendChild(el('a', { href: '#', onclick: function (e) { e.preventDefault(); window.open('https://wa.me/' + M.waDigits(ph) + '?text=' + encodeURIComponent(d.text), '_blank'); } },
+el('span', { cls: 'aic', text: '💬' }), el('span', { cls: 'grow' }, 'וואטסאפ · ' + label, el('small', { text: ph }))));
+a.appendChild(el('a', { href: '#', onclick: function (e) { e.preventDefault(); window.open('sms:' + String(ph).replace(/[^\d+]/g, '') + '?&body=' + encodeURIComponent(d.text), '_blank'); } },
+el('span', { cls: 'aic', text: '✉️' }), el('span', { cls: 'grow' }, 'SMS · ' + label, el('small', { text: ph }))));
+}
+addCh(l.name, l.phone);
+addCh('טלפון נוסף', l.phone2);
+if (l.email) a.appendChild(el('a', { href: '#', onclick: function (e) { e.preventDefault(); window.open('mailto:' + l.email + '?subject=' + encodeURIComponent('קליניקת ' + (setting('clinicName') || 'עוצמות')) + '&body=' + encodeURIComponent(d.text), '_blank'); } },
+el('span', { cls: 'aic', text: '📧' }), el('span', { cls: 'grow' }, 'אימייל', el('small', { text: l.email }))));
+}
+a.appendChild(el('button', { onclick: function () {
+var ok = false;
+try { if (navigator.clipboard) { navigator.clipboard.writeText(d.text); ok = true; } } catch (e) {}
+if (!ok) { ta.select(); try { document.execCommand('copy'); ok = true; } catch (e2) {} }
+toast(ok ? 'הועתק ✓' : 'סמנו והעתיקו ידנית');
+} }, el('span', { cls: 'aic', text: '📋' }), el('span', { cls: 'grow' }, 'העתקת הטקסט')));
+w.appendChild(a);
+return w;
+}
+});
+}
+function convertLeadWizard(L) {
+var l = L.l;
+var sameName = !l.patientName || l.patientName.trim() === l.name.trim();
+var d = {
+name: sameName ? l.name : l.patientName.trim(),
+contact: sameName ? '' : l.name,
+phone: l.phone || '', phone2: l.phone2 || '', email: l.email || '',
+copyStory: true, notes: l.notes || ''
+};
+var err = '', saving = false;
+var rec = openSheet({
+title: 'הפיכה למטופל/ת · ' + l.name,
+body: function () {
+var w = el('div');
+if (err) w.appendChild(el('div', { cls: 'err', text: err }));
+w.appendChild(el('div', { cls: 'banner teal', style: 'margin-top:0;margin-bottom:12px', text: 'ייפתח כרטיס מטופל חדש עם הפרטים האלה, והיסטוריית השיחות והתמלולים תישאר מקושרת אליו.' }));
+w.appendChild(field('שם המטופל/ת *', input(d.name, { autocomplete: 'off', oninput: function () { d.name = this.value; } })));
+w.appendChild(el('div', { cls: 'two' },
+field('איש קשר', input(d.contact, { placeholder: 'למשל: אמא - שרה', oninput: function () { d.contact = this.value; } })),
+field('טלפון', input(d.phone, { type: 'tel', inputmode: 'tel', oninput: function () { d.phone = this.value; } }))));
+w.appendChild(el('div', { cls: 'two' },
+field('טלפון נוסף', input(d.phone2, { type: 'tel', inputmode: 'tel', oninput: function () { d.phone2 = this.value; } })),
+field('אימייל', input(d.email, { type: 'email', inputmode: 'email', oninput: function () { d.email = this.value; } }))));
+if (l.story) {
+w.appendChild(el('label', { cls: 'row', style: 'margin:8px 0 12px;font-weight:600;cursor:pointer' },
+el('input', { type: 'checkbox', checked: d.copyStory, onchange: function () { d.copyStory = this.checked; } }),
+'להעביר את "הסיפור שלהם" לשדה ההערות של המטופל'));
+}
+return w;
+},
+footer: function () {
+return [
+el('button', { cls: 'btn ghost', text: 'ביטול', onclick: function () { closeSheet(rec); } }),
+el('button', { cls: 'btn primary', text: '✓ פתיחת כרטיס מטופל/ת', onclick: go })
+];
+}
+});
+function go() {
+if (saving) return;
+var nm = String(d.name || '').trim();
+if (!nm) { err = 'יש להזין שם מטופל/ת'; rec.fill(); return; }
+var dup = sortedClients().filter(function (C) { return C.c.name.trim() === nm; });
+if (dup.length) { err = 'כבר קיים/ת מטופל/ת בשם "' + nm + '"'; rec.fill(); return; }
+var cid = uid('c');
+var noteParts = [];
+if (d.copyStory && l.story) noteParts.push('רקע מהפנייה: ' + l.story);
+if (l.referrer) noteParts.push('מפנה: ' + l.referrer);
+if (d.notes) noteParts.push(d.notes);
+var ops = [
+op('clients', 'insert', cid, {
+name: nm, status: 'פעיל', since: M.todayISO(),
+contact: d.contact, phone: d.phone, phone2: d.phone2, email: d.email,
+price: Number(setting('price')) || 750, pkg: Number(setting('pkg')) || 4,
+notes: noteParts.join('\n')
+}),
+op('leads', 'update', l, { status: 'הפך למטופל/ת', clientId: cid, nextDate: '', ball: '' }),
+op('leadLogs', 'insert', uid('k'), {
+leadId: l.id, date: M.todayISO(), kind: 'העברה למזכירה', who: who(),
+summary: 'הפך למטופל/ת פעיל במערכת (' + nm + ')'
+})
+];
+saving = true;
+D.commit('הפיכת מתעניינ/ת למטופל/ת', nm, ops, { msg: 'כרטיס המטופל נפתח ✓' }).then(function () {
+saving = false;
+closeSheet(rec);
+var freshL = L_(l.id) || L;
+openConvertNext(freshL, cid, nm);
+}).catch(function (e) { saving = false; err = e && e.message || String(e); rec.fill(); });
+}
+}
+function openConvertNext(L, cid, clientName) {
+var box = el('div', {},
+el('div', { cls: 'banner green', style: 'margin-top:0;margin-bottom:12px', text: '✓ הכרטיס של ' + clientName + ' נפתח בהצלחה וסטטוס המתעניין עודכן.' }),
+el('div', { cls: 'alist' },
+el('button', { onclick: function () { closeSheet(); openLeadMessage(L, 'tplLeadClose'); } },
+el('span', { cls: 'aic', text: '💬' }), el('span', { cls: 'grow' }, 'שליחת הודעת סגירה ופרטי תשלום למשפחה', el('small', { text: 'וואטסאפ, SMS או מייל מוכנים מראש' }))),
+el('button', { onclick: function () { closeSheet(); openLeadMessage(L, 'tplLeadSecretary'); } },
+el('span', { cls: 'aic', text: '📨' }), el('span', { cls: 'grow' }, 'עדכון מוכן למזכירה לגבייה ושיבוץ', el('small', { text: 'כולל שם, מוצר וטלפון להעתקה מהירה' }))),
+el('button', { onclick: function () { closeSheet(); S.tab = 'clients'; S.clientId = cid; S.leadId = null; renderApp(); seriesWizard({ clientId: cid }); } },
+el('span', { cls: 'aic', text: '📦' }), el('span', { cls: 'grow' }, 'פתיחת סדרה ראשונה ותשלום', el('small', { text: 'פתיחת חבילת 4 פגישות' }))),
+el('button', { onclick: function () { closeSheet(); S.tab = 'clients'; S.clientId = cid; S.leadId = null; renderApp(); window.scrollTo(0, 0); } },
+el('span', { cls: 'aic', text: '👤' }), el('span', { cls: 'grow' }, 'פתיחת כרטיס המטופל/ת', el('small', { text: 'מעבר ישיר לכרטיס החדש' })))));
+openSheet({ title: '🎉 נפתח כרטיס מטופל/ת', body: box });
+}
+
 function refresh(manual) {
 var b = $('#syncBtn'); if (b) b.classList.add('spin');
 return D.load().then(function () {
@@ -2924,7 +3706,7 @@ function boot() {
 }
 document.addEventListener('DOMContentLoaded', boot);
 window._app = { S: S, D: D, M: M, HEB: HEB, render: renderApp, openMeeting: openMeeting, newMeetingWizard: newMeetingWizard, accumWizard: accumWizard,
-seriesWizard: seriesWizard, paymentWizard: paymentWizard, clientWizard: clientWizard, closeAllSheets: closeAllSheets, sheets: SHEETS, refresh: refresh };
+seriesWizard: seriesWizard, paymentWizard: paymentWizard, clientWizard: clientWizard, leadWizard: leadWizard, leadLogWizard: leadLogWizard, closeAllSheets: closeAllSheets, sheets: SHEETS, refresh: refresh };
 </script>
 </body>
 </html>
